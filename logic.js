@@ -46,9 +46,8 @@
       intro: s === 'signedOut',
       signInBtn: s === 'signedOut' || s === 'cancelled' || s === 'signInFailed',
       status: s === 'checking' || s === 'deleting',
-      confirm: s === 'signedIn' || s === 'deleting',
+      confirm: s === 'signedIn',
       result: s === 'done' || s === 'failed' || s === 'cancelled' || s === 'signInFailed',
-      resultNote: s === 'done',
       resultBody: s !== 'signInFailed',
       retryBtn: s === 'failed',
     };

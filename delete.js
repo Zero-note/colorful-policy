@@ -9,7 +9,6 @@
       checking: '확인하고 있어요',
       deleting: '삭제하고 있어요',
       signInFailedTitle: '로그인하지 못했어요',
-      doneNote: '페이지를 닫아도 돼요. Google 계정 설정에서 colorful 연결을 끊을 수 있어요.',
       intro: ['colorful 계정과 서버의 카드를 지워요.', 'Google 로그인으로 본인을 확인해요.', '앱이 설치된 기기에 저장된 카드는 그대로 남아요.'],
       signIn: '로그인',
       confirmTitle: '계정을 삭제할까요?',
@@ -28,7 +27,6 @@
       checking: 'Checking…',
       deleting: 'Deleting…',
       signInFailedTitle: "Couldn't sign in",
-      doneNote: 'You can close this page. You can remove colorful in your Google Account settings.',
       intro: ['This deletes your colorful account and the cards saved on our server.', "Sign in with Google to confirm it's you.", 'Cards saved in the app on your devices stay there.'],
       signIn: 'Sign in',
       confirmTitle: 'Delete account?',
@@ -62,7 +60,6 @@
     el('retryBtn').disabled = s === 'deleting';
     if (s === 'done') { setText('resultTitle', T.doneTitle); setText('resultBody', T.doneBody); }
     if (s === 'failed') { setText('resultTitle', T.failTitle); setText('resultBody', T.failBody); }
-    if (s === 'done') setText('resultNote', T.doneNote);
     if (s === 'signInFailed') { setText('resultTitle', T.signInFailedTitle); setText('resultBody', ''); }
     if (s === 'cancelled') { setText('resultTitle', T.cancelledTitle); setText('resultBody', T.cancelledBody); }
   }
