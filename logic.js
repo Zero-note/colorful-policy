@@ -85,8 +85,26 @@
     return { ok: !(res && res.error) };
   }
 
+  // 돌아온 주소를 처리한다. code가 있으면 supabase가 주소의 code로 세션을 교환하므로,
+  // 교환이 끝난(getSession이 돌아온) 뒤에 clearUrl을 부른다. 먼저 지우면 교환이 일어나지 않는다.
+  // 반환: 'signedIn' | 'signedOut' | 'signInFailed'
+  async function resolveSession(client, back, clearUrl) {
+    var got = null;
+    try {
+      got = await client.auth.getSession(); // code가 있으면 여기서 교환이 끝난다
+    } catch (e) {
+      got = { error: e };
+    }
+    if (back && back.hasCode) clearUrl();
+    var hasSession = !!(got && got.data && got.data.session);
+    if (hasSession) return 'signedIn';
+    if (back && back.hasCode) return 'signInFailed'; // code가 있었는데 세션이 없으면 교환 실패
+    return 'signedOut';
+  }
+
   return {
     INITIAL: INITIAL,
+    resolveSession: resolveSession,
     reduce: reduce,
     parseAuthReturn: parseAuthReturn,
     deleteAccount: deleteAccount,

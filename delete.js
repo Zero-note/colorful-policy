@@ -114,8 +114,8 @@
     el('cancelBtn').addEventListener('click', onCancel);
 
     var back = L.parseAuthReturn(window.location.search, window.location.hash);
-    if (back.cancelled || back.otherError || back.hasCode) {
-      // 주소의 code·error를 지워 새로고침 때 다시 처리하지 않는다.
+    if (back.cancelled || back.otherError) {
+      // 주소의 error를 지워 새로고침 때 다시 처리하지 않는다. code는 교환이 끝난 뒤에 지운다.
       window.history.replaceState(null, '', window.location.pathname);
     }
     if (back.cancelled) { dispatch({ type: 'SIGN_IN_CANCELLED' }); return; }
@@ -124,8 +124,11 @@
     client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
       auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
     });
-    var got = await client.auth.getSession(); // code가 있으면 여기서 교환이 끝난다
-    dispatch({ type: 'SESSION', hasSession: !!(got && got.data && got.data.session) });
+    var result = await L.resolveSession(client, back, function () {
+      window.history.replaceState(null, '', window.location.pathname); // 교환이 끝난 뒤에 code를 지운다
+    });
+    if (result === 'signInFailed') dispatch({ type: 'SIGN_IN_FAILED' });
+    else dispatch({ type: 'SESSION', hasSession: result === 'signedIn' });
   }
 
   render();
