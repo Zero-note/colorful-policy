@@ -1,0 +1,9 @@
+.intro { white-space: pre-line; margin: 0 0 24px; }
+.panel h2 { font-size: 20px; margin: 0 0 8px; }
+.panel p { margin: 0 0 20px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 16px; padding: 12px 20px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); cursor: pointer; }
+.btn.primary { background: var(--text); border-color: var(--text); color: #fff; }
+.btn.danger { background: #B3261E; border-color: #B3261E; color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+[hidden] { display: none !important; }

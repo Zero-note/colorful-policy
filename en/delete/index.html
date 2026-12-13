@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Delete Account | colorful</title>
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../delete.css">
 </head>
 <body>
   <main class="wrap">
@@ -15,8 +16,28 @@
       <a href="../delete/" aria-current="page">Account Deletion</a>
       <a href="../../ko/delete/">한국어</a>
     </nav>
-    <h1>Account Deletion Request</h1>
-    <p class="note">Coming soon.</p>
+    <h1>Delete your account</h1>
+    <p class="intro" id="intro" hidden></p>
+    <p class="intro" id="status" hidden aria-live="polite"></p>
+    <div class="actions"><button class="btn primary" id="signInBtn" type="button" hidden></button></div>
+    <section class="panel" id="confirm" hidden>
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmBody"></p>
+      <div class="actions">
+        <button class="btn" id="cancelBtn" type="button"></button>
+        <button class="btn danger" id="deleteBtn" type="button"></button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden aria-live="polite">
+      <h2 id="resultTitle"></h2>
+      <p id="resultBody"></p>
+      <p id="resultNote" hidden></p>
+      <div class="actions"><button class="btn primary" id="retryBtn" type="button" hidden></button></div>
+    </section>
   </main>
+  <script src="../../vendor/supabase.js"></script>
+  <script src="../../config.js"></script>
+  <script src="../../logic.js"></script>
+  <script src="../../delete.js"></script>
 </body>
 </html>

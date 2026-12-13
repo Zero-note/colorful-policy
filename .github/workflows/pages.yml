@@ -1,0 +1,61 @@
+# colorful-policy 저장소의 .github/workflows/pages.yml로 옮긴다.
+# main에 푸시되면 저장소 변수(Variables)로 config.js를 만들어 GitHub Pages에 배포한다.
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make config.js
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -eu
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "저장소 변수 SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY가 필요해요."
+            exit 1
+          fi
+          node -e '
+            const fs = require("fs");
+            const t = fs.readFileSync("config.template.js", "utf8");
+            const out = t
+              .split("__SUPABASE_URL__").join(process.env.SUPABASE_URL)
+              .split("__SUPABASE_PUBLISHABLE_KEY__").join(process.env.SUPABASE_PUBLISHABLE_KEY);
+            fs.writeFileSync("config.js", out);
+          '
+
+      - name: Make site folder
+        run: |
+          set -eu
+          mkdir _site
+          tar --exclude=./_site --exclude=./.git --exclude=./.github \
+              --exclude=./config.template.js --exclude=./README.md -cf - . | tar -xf - -C _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
