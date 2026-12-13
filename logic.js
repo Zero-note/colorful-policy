@@ -38,6 +38,22 @@
     }
   }
 
+  // 상태별로 어떤 조각을 보이는지. 안내 3줄(intro)은 로그인 전(signedOut)에만 보인다.
+  // 로그인 뒤 삭제 흐름(확인 창, 삭제 중, 완료, 실패)에서는 숨긴다.
+  function visibleParts(status) {
+    var s = status;
+    return {
+      intro: s === 'signedOut',
+      signInBtn: s === 'signedOut' || s === 'cancelled' || s === 'signInFailed',
+      status: s === 'checking' || s === 'deleting',
+      confirm: s === 'signedIn' || s === 'deleting',
+      result: s === 'done' || s === 'failed' || s === 'cancelled' || s === 'signInFailed',
+      resultNote: s === 'done',
+      resultBody: s !== 'signInFailed',
+      retryBtn: s === 'failed',
+    };
+  }
+
   // 돌아온 주소에서 로그인 결과를 읽는다. 사용자가 Google 창을 닫거나 거절하면 access_denied가 온다.
   function parseAuthReturn(search, hash) {
     var q = new URLSearchParams(search || '');
@@ -106,6 +122,7 @@
     INITIAL: INITIAL,
     resolveSession: resolveSession,
     reduce: reduce,
+    visibleParts: visibleParts,
     parseAuthReturn: parseAuthReturn,
     deleteAccount: deleteAccount,
     runDelete: runDelete,

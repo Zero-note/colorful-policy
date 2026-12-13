@@ -53,16 +53,7 @@
 
   function render() {
     var s = state.status;
-    var show = {
-      intro: s === 'signedOut' || s === 'signedIn' || s === 'deleting',
-      signInBtn: s === 'signedOut' || s === 'cancelled' || s === 'signInFailed',
-      status: s === 'checking' || s === 'deleting',
-      confirm: s === 'signedIn' || s === 'deleting',
-      result: s === 'done' || s === 'failed' || s === 'cancelled' || s === 'signInFailed',
-      resultNote: s === 'done',
-      resultBody: s !== 'signInFailed',
-      retryBtn: s === 'failed',
-    };
+    var show = L.visibleParts(s);
     Object.keys(show).forEach(function (id) { el(id).hidden = !show[id]; });
     if (s === 'checking') setText('status', T.checking);
     if (s === 'deleting') setText('status', T.deleting);
