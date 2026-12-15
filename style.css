@@ -61,12 +61,18 @@ h1 {
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 0 20px;
   margin: 0 0 32px;
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
 
 .nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
   color: var(--muted);
   text-decoration: none;
 }
@@ -74,6 +80,16 @@ h1 {
 .nav a[aria-current="page"] {
   color: var(--text);
   font-weight: 600;
+}
+
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--text);
 }
 
 .note {

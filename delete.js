@@ -53,6 +53,7 @@
     var s = state.status;
     var show = L.visibleParts(s);
     Object.keys(show).forEach(function (id) { el(id).hidden = !show[id]; });
+    el('appleNote').hidden = !show.signInBtn; // Apple 가입자 안내는 Google 로그인 단추와 함께 보인다
     if (s === 'checking') setText('status', T.checking);
     if (s === 'deleting') setText('status', T.deleting);
     el('cancelBtn').disabled = s === 'deleting';
