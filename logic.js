@@ -29,10 +29,15 @@
         return s === 'deleting' ? { status: 'done' } : state;
       case 'DELETE_FAIL':
         return s === 'deleting' ? { status: 'failed' } : state;
+      case 'DELETE_REAUTH':
+        // 다시 로그인해야 삭제된다(서버의 403, 또는 다시 로그인 창을 취소하고 돌아온 때)
+        return s === 'deleting' || s === 'checking' ? { status: 'reauth' } : state;
+      case 'OTHER_ACCOUNT':
+        return s === 'checking' ? { status: 'otherAccount' } : state;
       case 'CANCEL':
         return s === 'signedIn' ? { status: 'signedOut' } : state;
       case 'SIGN_IN_START':
-        return s === 'signedOut' || s === 'cancelled' || s === 'signInFailed' ? { status: 'checking' } : state;
+        return s === 'signedOut' || s === 'cancelled' || s === 'signInFailed' || s === 'reauth' || s === 'otherAccount' ? { status: 'checking' } : state;
       default:
         return state;
     }
@@ -44,11 +49,11 @@
     var s = status;
     return {
       intro: s === 'signedOut',
-      signInBtn: s === 'signedOut' || s === 'cancelled' || s === 'signInFailed',
+      signInBtn: s === 'signedOut' || s === 'cancelled' || s === 'signInFailed' || s === 'reauth' || s === 'otherAccount',
       status: s === 'checking' || s === 'deleting',
       confirm: s === 'signedIn',
-      result: s === 'done' || s === 'failed' || s === 'cancelled' || s === 'signInFailed',
-      resultBody: s !== 'signInFailed',
+      result: s === 'done' || s === 'failed' || s === 'cancelled' || s === 'signInFailed' || s === 'reauth' || s === 'otherAccount',
+      resultBody: s !== 'signInFailed' && s !== 'reauth',
       retryBtn: s === 'failed',
     };
   }
@@ -71,17 +76,33 @@
   async function deleteAccount(client) {
     try {
       var res = await client.functions.invoke('delete-account');
-      if (res && res.error) return { ok: false };
+      if (res && res.error) {
+        var status = res.error.context && res.error.context.status;
+        return status === 403 ? { ok: false, reauth: true } : { ok: false };
+      }
       return { ok: true };
     } catch (e) {
       return { ok: false };
     }
   }
 
+  async function isAccountGone(client) {
+    try {
+      var res = await client.auth.getUser();
+      return !!(res && res.error && res.error.code === 'user_not_found');
+    } catch (e) {
+      return false;
+    }
+  }
+
   // 한 번의 삭제 시도. 성공하면 signOut(실패해도 완료로 본다).
   async function runDelete(client) {
     var result = await deleteAccount(client);
-    if (!result.ok) return { status: 'failed' };
+    if (result.reauth) return { status: 'reauth' };
+    if (!result.ok) {
+      // 앞선 시도에서 이미 지워졌으면 완료다. 다시 로그인하게 두면 새 계정이 만들어진다.
+      if (!(await isAccountGone(client))) return { status: 'failed' };
+    }
     try {
       await client.auth.signOut();
     } catch (e) {

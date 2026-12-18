@@ -22,6 +22,9 @@
       retry: '다시 시도',
       cancelledTitle: '로그인을 취소했어요',
       cancelledBody: '계정은 그대로예요. 다시 로그인할 수 있어요.',
+      reauthTitle: '다시 로그인하면 삭제돼요',
+      otherTitle: '다른 계정이에요',
+      otherBody: ['같은 계정으로 로그인해 주세요.', '계정은 삭제하지 않았어요.'],
     },
     en: {
       checking: 'Checking…',
@@ -40,12 +43,35 @@
       retry: 'Try again',
       cancelledTitle: 'Sign-in cancelled',
       cancelledBody: 'Your account is unchanged. You can sign in again.',
+      reauthTitle: 'Sign in again to delete',
+      otherTitle: "That's a different account",
+      otherBody: ['Sign in with the same one.', "Your account wasn't deleted."],
     },
   }[lang];
 
   var el = function (id) { return document.getElementById(id); };
   var state = L.INITIAL;
   var client = null;
+  // 다시 로그인을 요청한 계정 id. 로그인 창을 다녀와도 남아야 해서 탭 저장소에 둔다
+  var REAUTH_KEY = 'colorful-delete-uid';
+
+  function readExpected() {
+    try { return window.sessionStorage.getItem(REAUTH_KEY); } catch (e) { return null; }
+  }
+  function writeExpected(uid) {
+    try {
+      if (uid) window.sessionStorage.setItem(REAUTH_KEY, uid);
+      else window.sessionStorage.removeItem(REAUTH_KEY);
+    } catch (e) { /* 저장소를 못 쓰면 계정 비교 없이 진행한다 */ }
+  }
+  async function currentUid() {
+    try {
+      var res = await client.auth.getSession();
+      return res.data.session.user.id;
+    } catch (e) {
+      return null;
+    }
+  }
 
   function setText(id, text) { el(id).textContent = text; }
 
@@ -63,6 +89,9 @@
     if (s === 'failed') { setText('resultTitle', T.failTitle); setText('resultBody', T.failBody); }
     if (s === 'signInFailed') { setText('resultTitle', T.signInFailedTitle); setText('resultBody', ''); }
     if (s === 'cancelled') { setText('resultTitle', T.cancelledTitle); setText('resultBody', T.cancelledBody); }
+    if (s === 'reauth') { setText('resultTitle', T.reauthTitle); setText('resultBody', ''); }
+    if (s === 'otherAccount') { setText('resultTitle', T.otherTitle); setText('resultBody', T.otherBody.join('\n')); }
+    el('resultBody').style.whiteSpace = 'pre-line';
   }
 
   function dispatch(event) {
@@ -74,7 +103,16 @@
     var before = state.status;
     dispatch({ type: 'DELETE_CLICK' });
     if (state.status !== 'deleting' || before === 'deleting') return; // 이중 클릭 방지
+    var uid = await currentUid();
     var r = await L.runDelete(client);
+    if (r.status === 'reauth') {
+      // 서버가 최근 로그인을 요구한다. 지금 세션을 끝내고 같은 계정으로 다시 로그인하게 한다
+      writeExpected(uid);
+      try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* 무시 */ }
+      dispatch({ type: 'DELETE_REAUTH' });
+      return;
+    }
+    if (r.status === 'done') writeExpected(null);
     dispatch({ type: r.status === 'done' ? 'DELETE_OK' : 'DELETE_FAIL' });
   }
 
@@ -107,16 +145,23 @@
       // 주소의 error를 지워 새로고침 때 다시 처리하지 않는다. code는 교환이 끝난 뒤에 지운다.
       window.history.replaceState(null, '', window.location.pathname);
     }
-    if (back.cancelled) { dispatch({ type: 'SIGN_IN_CANCELLED' }); return; }
-    if (back.otherError) { dispatch({ type: 'SIGN_IN_FAILED' }); return; }
+    if (back.cancelled && !readExpected()) { dispatch({ type: 'SIGN_IN_CANCELLED' }); return; }
+    if (back.otherError && !readExpected()) { dispatch({ type: 'SIGN_IN_FAILED' }); return; }
 
     client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
       auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
     });
+    if (back.cancelled || back.otherError) { dispatch({ type: 'DELETE_REAUTH' }); return; }
     var result = await L.resolveSession(client, back, function () {
       window.history.replaceState(null, '', window.location.pathname); // 교환이 끝난 뒤에 code를 지운다
     });
-    if (result === 'signInFailed') dispatch({ type: 'SIGN_IN_FAILED' });
+    var expected = readExpected();
+    if (result === 'signedIn' && expected && (await currentUid()) !== expected) {
+      try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* 무시 */ }
+      dispatch({ type: 'OTHER_ACCOUNT' });
+      return;
+    }
+    if (result === 'signInFailed') dispatch({ type: expected ? 'DELETE_REAUTH' : 'SIGN_IN_FAILED' });
     else dispatch({ type: 'SESSION', hasSession: result === 'signedIn' });
   }
 
