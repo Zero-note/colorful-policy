@@ -74,9 +74,9 @@
 <p>Cards you made on this device before signing in are uploaded to your account when you sign in.</p>
 <h3>2-3. Stays on your device (never sent to our server)</h3>
 <ul>
-<li><strong>Your original photos are not uploaded to our server by default.</strong> The only exception is the optional upload below.</li>
+<li><strong>Your original photos are not uploaded to our server.</strong></li>
 <li>They are copied only into the app's folder on your device.</li>
-<li>Our server holds only color data and thumbnails. Originals are on the server only if you turn on the original photo option (2-2).</li>
+<li>Original upload is not available now. Our server keeps only resized photos. Originals already uploaded are handled as described in 2-2.</li>
 <li>Also kept only on the device: app settings, sign-in state, pending changes, local thumbnails, and sync error records not yet sent to our server.</li>
 <li>App language: the language you choose is stored on this device. If you turn on notifications, it is also sent to our server for use in notification text.</li>
 <li>The pair of your old account number and email is stored only on this device. It is never sent to our server. It is used only to move your device cards when you sign in again with the same account.</li>
@@ -85,7 +85,7 @@
 </ul>
 <h3>2-4. What we don't collect</h3>
 <ul>
-<li>Original upload is on. We read EXIF only to drop GPS. We don't collect or send it. Other details are uploaded. Place names may keep location. Maker-only areas may keep it.</li>
+<li>Original upload is not available now, so we don't read EXIF or send it.</li>
 <li>We don't collect device IDs or advertising IDs. The device model in 2-6 is a product name, not a device ID. The device number in 2-7 is a random string the app makes, not a device-unique number.</li>
 <li>We don't collect payment information. The app is free.</li>
 </ul>
@@ -132,7 +132,7 @@
 <tr><td>Sync error records</td><td>Permanently deleted from our server 90 days after they are recorded. Deleted right away when you delete your account</td></tr>
 <tr><td>Profile app version, OS, device model, last seen time</td><td>Kept until you delete your account. Deleted right away when you delete your account</td></tr>
 <tr><td>Profile photo</td><td>Replaced or deleted photo files are removed. Deleted right away when you delete your account</td></tr>
-<tr><td>Original photos (if you turn the option on)</td><td>Turning it off stops uploads, and uploaded originals stay. They are deleted when the card is permanently deleted, or when you choose 'Remove all originals' in photo settings, and right away when you delete your account</td></tr>
+<tr><td>Original photos (if already uploaded)</td><td>Upload is not available now. Uploaded originals are deleted when the card is permanently deleted, or when you choose 'Remove all originals' in photo settings, and right away when you delete your account</td></tr>
 <tr><td>Device push token</td><td>When you turn off notifications or sign out, this device's token is deleted. If another account registers the same token, the old row is deleted. When you delete your account, it is deleted too. Notifications already delivered to a device cannot be deleted.</td></tr>
 <tr><td>Team notification records</td><td>Notifications older than 30 days, or beyond the latest 100, are hidden and are deleted the next time the list is read. Turning off notifications does not delete records. When you delete your account, both the notifications you received and the ones you sent are deleted too. Notifications already delivered cannot be deleted.</td></tr>
 <tr><td>Report records</td><td>Deleted when your account is deleted. Kept for one year, then deleted automatically</td></tr>
@@ -162,7 +162,7 @@
 <h2>5. Service providers and international transfers</h2>
 <p>We use the following services to run the app.</p>
 <div class="table-wrap"><table><thead><tr><th>Provider</th><th>What they do</th><th>Data</th><th>Location</th><th>Retention</th></tr></thead><tbody>
-<tr><td>Supabase, Inc.</td><td>Sign-in, database, thumbnail storage, scheduled deletion</td><td>Items in 2-1, 2-2, 2-6, 2-7 and 2-8, profile photo, original photos (if turned on)</td><td>Seoul, Republic of Korea</td><td>Until account deletion or permanent card deletion</td></tr>
+<tr><td>Supabase, Inc.</td><td>Sign-in, database, thumbnail storage, scheduled deletion</td><td>Items in 2-1, 2-2, 2-6, 2-7 and 2-8, profile photo, original photos (if already uploaded)</td><td>Seoul, Republic of Korea</td><td>Until account deletion or permanent card deletion</td></tr>
 <tr><td>Google LLC</td><td>Google Sign-In</td><td>Sign-in request and account details</td><td>May be processed on servers outside your country of residence</td><td>Under Google's policies</td></tr>
 <tr><td>Apple Inc.</td><td>Apple Sign-In (iPhone), revoking the Apple connection when you delete your account</td><td>Sign-in request and account details, revocation request</td><td>Generally stored on Apple Inc.'s servers in the United States</td><td>Under Apple's policies</td></tr>
 <tr><td>Google LLC (Google Forms)</td><td>Receiving contact messages</td><td>Items in 2-5</td><td>May be processed on servers outside your country of residence</td><td>1 year after our reply</td></tr>
@@ -219,7 +219,7 @@
 <li>Every server table has row-level security (RLS) on, so you can only read your own data, the data your team allows, and notices.</li>
 <li>Thumbnails are kept in private storage, in your own folder (thumbnails/account ID/). Only you can read them. Thumbnails of cards you share with a team can also be read by that team's members. This stops when you turn sharing off.</li>
 <li>Profile photos are kept in private storage, in your own folder (profile-photos/account ID/). File name pattern: avatar-time.jpg. Only you and members of your team can read them.</li>
-<li>Original photos are not on our server unless you turn on the optional upload. Those are kept in a private area that only you can read.</li>
+<li>Original upload is not available now. Originals already uploaded are kept in a private area that only you can read.</li>
 <li>Admin keys are not in the app and are used only inside server functions.</li>
 <li>We use two-factor authentication on our admin accounts.</li>
 </ul>
@@ -228,7 +228,7 @@
 <li>We don't let children under 14 sign in or create an account.</li>
 <li>If we learn a user is under 14, we delete the account and its server data.</li>
 <li>To sign in, you must tick "I am 14 or older" on the consent screen. We also follow the app store's age rating.</li>
-<li>The optional lines on the consent screen (notifications, original photo upload) can stay unticked. You can still use card sync.</li>
+<li>The optional notification line on the consent screen can stay unticked. You can still use card sync.</li>
 <li>Using the app on this device without signing in is allowed. Nothing is then sent to our server.</li>
 </ul>
 <h2>11. Privacy officer</h2>
