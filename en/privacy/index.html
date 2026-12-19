@@ -16,7 +16,7 @@
       <a href="../../ko/privacy/">한국어</a>
     </nav>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 2026-12-15</p>
+    <p class="meta">Effective 2026-12-19</p>
 <p>The operator ("we") runs the colorful app ("the app").</p>
 <p>We handle the personal information of app users as described here.</p>
 <p>This policy explains what the app stores, where it stores it, and when it is deleted.</p>
@@ -29,7 +29,8 @@
 <li>Record app status and sync errors to find their causes.</li>
 <li>Use them to reply to inquiries and decide whether to keep supporting older app versions.</li>
 <li>Reply to messages you send through the contact form.</li>
-<li>Team sharing: team members see the cards you share with a team. They see the title, thumbnail, colors, color family, tags, and notes. The source link is delivered to them too. Members can also make an image of a card and save or share it (section 2-2).</li>
+<li>Team sharing: team members see the cards you share with a team. They see the title, thumbnail, colors, color family, tags, and notes. The source link is delivered to them too. Members can also make an image of a card and save or share it (section 2-2). The display name you change is also shown to your team members.</li>
+<li>Team management: team name, member list and roles, invite links, and team folders.</li>
 <li>Team notifications: when a member shares a card with a team, its other members are notified. They get an in-app notification and a phone push. See 2-7.</li>
 <li>Team reports and blocks: operators review reports. We hide the cards and notifications of people you block (2-8).</li>
 </ul>
@@ -38,11 +39,12 @@
 <p>Signing in is optional. If you don't sign in, the app sends nothing to our server.</p>
 <h3>2-1. When you sign in (stored on our server)</h3>
 <div class="table-wrap"><table><thead><tr><th>Item</th><th>Comes from</th><th>Used for</th></tr></thead><tbody>
-<tr><td>Email address, name</td><td>Google Sign-In</td><td>Identifying you, showing your account screen</td></tr>
-<tr><td>Email address, name (Apple Sign-In on iPhone)</td><td>Apple Sign-In</td><td>Identifying you, showing your account screen. Apple gives your name only the first time you sign in. If you choose Hide My Email, we store the relay address Apple gives us</td></tr>
+<tr><td>Email address, name</td><td>Google Sign-In</td><td>Identifying you, showing your account screen (you can change your name in the account screen), and shown to team members (team member list, team member card, team notifications)</td></tr>
+<tr><td>Email address, name (Apple Sign-In on iPhone)</td><td>Apple Sign-In</td><td>Identifying you, showing your account screen (you can change your name in the account screen), and shown to team members (team member list, team member card, team notifications). Apple gives your name only the first time you sign in. If you choose Hide My Email, we store the relay address Apple gives us</td></tr>
 <tr><td>Account ID (uid)</td><td>Created by our auth provider (Supabase)</td><td>Keeping your data separate from others</td></tr>
 <tr><td>Consent record (the versions of the terms and policy you accepted, whether you confirmed you are 14 or older, time of consent)</td><td>The consent screen you complete after signing in</td><td>Confirming your consent, asking again when the policy or terms change</td></tr>
 </tbody></table>
+<p>Any display name you change in the app is shown to your team members (in the team member list and team member card).</p>
 <p>Your sign-in account record may include the profile picture address that Google provides. The app does not read or display this address. We do not store it in the profile table on our server. When you delete your account, the sign-in account record is deleted too (section 3).</p>
 <p>The Apple sign-in record may include the email address Apple gives and an Apple account ID.</p>
 <p>The email may be a relay address.</p>
@@ -56,10 +58,18 @@
 <li class="sub">Custom color families, tags, and folders</li>
 <li class="sub">Representative colors for the default color families</li>
 <li>Thumbnails: a small copy of the card photo (2048 px wide JPEG, 1.2 MB or less)</li>
-<li>Original photos: your device can upload the original photo to our server. It is off by default. If you tick '[Optional] Upload original photos' on the sign-in consent screen, the option turns on. If you don't tick it, it stays off. Only you can see it. Turning it off stops uploads. Uploaded originals stay until the card or your account is deleted. Before upload, GPS is removed. Other shooting details stay. Image quality is kept. Place names may still show it. Maker-only areas may keep it. Unreadable files are skipped.</li>
+<li>Original photos: your device can upload the original photo to our server. It is off by default. If you tick '[Optional] Upload original photos' on the sign-in consent screen, the option turns on. If you don't tick it, it stays off. Only you can see it. Turning it off stops uploads. Uploaded originals stay until the card or your account is deleted. Each original photo can be up to 20MB. By default, originals upload only over Wi-Fi. You can turn on mobile data upload in settings. Before upload, GPS is removed. Other shooting details stay. Image quality is kept. Place names may still show it. Maker-only areas may keep it. Unreadable files are skipped.</li>
 <li>Profile photo (optional, on our server only if you sign in): one square 512-pixel JPEG. Your device makes it from the photo. The original is never uploaded. Your team members can see it (bottom menu, team member list, team member card detail). Without a photo, the first letter of your name is shown. You can tap the photo to view it larger. Team members can report or block other members (section 2-8). A team admin can remove a member from the team, and a member can leave the team.</li>
 <li>Cards shared with a team: members can see the title, thumbnail, colors, and color family. Members also see the tags and notes. The source link is also delivered to them. It appears on the card detail screen, the same way as on your own card. If there is no link, nothing is shown. Your original photo is never shown to team members. Sharing stays on after you sign out. It ends when you turn sharing off, delete the card, leave or are removed from the team, the team is deleted, or you delete your account.</li>
 <li class="sub">Team members can make an image of a card you share. It uses the thumbnail, title, notes, tags, and source link. They can share or save it on their device. The image is made on their device and is never uploaded to our server. Your original photo is not included.</li>
+<li>Team information (kept on our server only if you create or join a team):
+<ul>
+<li class="sub">Team name (1 to 40 characters) and the time it was created.</li>
+<li class="sub">Team members: each member's account ID, role (admin or member), and the time they joined. The member list shows each member's display name.</li>
+<li class="sub">Invite link: the random string used in the invite address, and its expiry time (7 days after it is made). Making a new link makes the old one unusable at once.</li>
+<li class="sub">Team folders: the folder name, the account ID of the person who made it, and which team folder each card is in (card ID and folder).</li>
+</ul>
+</li>
 </ul>
 <p>Cards you made on this device before signing in are uploaded to your account when you sign in.</p>
 <h3>2-3. Stays on your device (never sent to our server)</h3>
@@ -127,6 +137,9 @@
 <tr><td>Team notification records</td><td>Notifications older than 30 days, or beyond the latest 100, are hidden and are deleted the next time the list is read. Turning off notifications does not delete records. When you delete your account, both the notifications you received and the ones you sent are deleted too. Notifications already delivered cannot be deleted.</td></tr>
 <tr><td>Report records</td><td>Deleted when your account is deleted. Kept for one year, then deleted automatically</td></tr>
 <tr><td>Block records</td><td>Deleted right away when you unblock. Deleted when your account is deleted</td></tr>
+<tr><td>Team information (team name, member list, invite links, team folders)</td><td>Deleted when the team is deleted. When a member leaves, or an admin removes them, their member row and their card sharing are deleted. When an admin removes a member, invite links made before that member joined are also deleted. When you delete your account, your member row is deleted; if you were the admin, the role passes to another member. If no member is left, the team is deleted</td></tr>
+<tr><td>Invite links</td><td>Can't be used 7 days after they are made. Deleted when an admin makes a new link, when the team is deleted, or when a member is removed (links made before that member joined). Expired rows may stay until then</td></tr>
+<tr><td>Team folders</td><td>Deleting a folder also deletes the card assignments in it. The cards stay in the team. Deleted when the team is deleted. If the person who made a folder deletes their account, only the record of the creator is cleared</td></tr>
 <tr><td>Apple connection</td><td>We ask Apple to revoke the Apple sign-in connection when you delete your account. Account deletion continues even if the revocation fails</td></tr>
 </tbody></table>
 <ul>
@@ -191,12 +204,14 @@
 <li>Other requests: use the contact form (https://zero-note.github.io/colorful-policy/en/contact/). We reply within 10 days.</li>
 <li>To view or bulk export all your server data, send a request through the contact form.</li>
 <li>Delete on the web: on the account deletion request page (https://zero-note.github.io/colorful-policy/en/delete/), sign in with Google and press the delete button. Your account and the cards on our server are deleted right away. Cards saved in the app on your devices are not deleted from the web.</li>
+<li>If you signed up with Apple, delete your account from the Account screen of the iPhone app. If you can't use the app, send a request through the contact form. An Apple account with a hidden email can't be deleted by signing in with Google.</li>
 <li>A legal guardian or authorized representative can also make requests through the contact form.</li>
 </ul>
 <h2>8. Automatic data collection</h2>
 <ul>
 <li>The app has no analytics, third-party crash reporting, or advertising tools. Sync error records are sent to our own server as described in 2-6.</li>
-<li>In-app data is stored in device storage (AsyncStorage) and the app folder. Other apps can't read it.</li>
+<li>Sign-in tokens (the values that keep you signed in) are kept in encrypted device storage (SecureStore) in the iPhone and Android apps. The web page keeps them in device storage (AsyncStorage), as before.</li>
+<li>Other in-app data is stored in device storage (AsyncStorage) and the app folder. Other apps can't read it.</li>
 <li>This policy page is hosted on GitHub Pages. GitHub records visitor IP addresses for security purposes, per its public documentation.</li>
 </ul>
 <h2>9. How we protect your data</h2>
@@ -232,7 +247,7 @@
 <li>Changes that significantly affect your rights will be announced 30 days in advance.</li>
 </ul>
 <h2>13. Effective date</h2>
-<p>This policy takes effect on 2026-12-15.</p>
+<p>This policy takes effect on 2026-12-19.</p>
   
   </main>
 </body>
