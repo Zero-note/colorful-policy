@@ -16,7 +16,7 @@
       <a href="../../ko/privacy/">한국어</a>
     </nav>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 2026-12-19</p>
+    <p class="meta">Effective 2026-12-20</p>
 <p>The operator ("we") runs the colorful app ("the app").</p>
 <p>We handle the personal information of app users as described here.</p>
 <p>This policy explains what the app stores, where it stores it, and when it is deleted.</p>
@@ -29,9 +29,9 @@
 <li>Record app status and sync errors to find their causes.</li>
 <li>Use them to reply to inquiries and decide whether to keep supporting older app versions.</li>
 <li>Reply to messages you send through the contact form.</li>
-<li>Team sharing: team members see the cards you share with a team. They see the title, thumbnail, colors, color family, tags, and notes. The source link is delivered to them too. Members can also make an image of a card and save or share it (section 2-2). The display name you change is also shown to your team members.</li>
+<li>Team sharing: team members see the cards you share with a team. They see the title, thumbnail, colors, color family, tags, and notes. The source link is delivered to them too. Members can also make an image of a card and save or share it (section 2-2). Members can also heart a card and leave team memos on it (sections 2-9 and 2-10). The display name you change is also shown to your team members.</li>
 <li>Team management: team name, member list and roles, invite links, and team folders.</li>
-<li>Team notifications: when a member shares a card with a team, its other members are notified. They get an in-app notification and a phone push. See 2-7.</li>
+<li>Team notifications: when a member shares a card with a team, its other members are notified. They get an in-app notification and a phone push. The card owner is notified of hearts, and the card owner and members who left a memo on a card are notified of new memos (sections 2-9 and 2-10). See 2-7.</li>
 <li>Team reports and blocks: operators review reports. We hide the cards and notifications of people you block (2-8).</li>
 </ul>
 <p>If these purposes change, we will update this policy and ask for consent again where required.</p>
@@ -107,19 +107,35 @@
 <h3>2-7. Team notification data (stored on our server only if you sign in)</h3>
 <ul>
 <li>The device push token is used to find the device a push is sent to. It holds your account ID and a device ID (a random string of 1 to 100 characters). It also holds the phone push token made by Expo. It also holds the device type (iOS or Android) and the app language (Korean or English). It also holds the time it was saved or updated. We do not store your email address.</li>
-<li>Team notification records (the in-app list) hold two account IDs. One is the person who receives the notification. The other is the member who shared the card. They also hold the team ID and the card ID. They also hold three times: the notification time, the push time, and the read time.</li>
+<li>Team notification records (the in-app list) hold two account IDs. One is the person who receives the notification. The other is the person who created the notification: the member who shared the card, the member who hearted it, or the member who left a memo. They also hold the team ID, the card ID, and the kind of notification (share, heart, or memo). A memo notification also holds the memo ID. They also hold three times: the notification time, the push time, and the read time.</li>
 <li class="sub">We don't store the card title. When you open the list, the title is read from the card on our server. If the card was deleted or you left the team, only the time is shown.</li>
-<li>The phone push text includes the name of the member who shared the card and the team name. It does not include the card title or any email address.</li>
+<li>The phone push text includes the name of the person who created the notification and the team name. It does not include the card title, the memo text, or any email address.</li>
 <li>Phone pushes are sent through the Expo push service (section 5).</li>
 <li>Notifications are off by default. They turn on only if you tick '[Optional] Notify me about new team cards' on the consent screen. When you tick it, we ask whether to allow phone notifications. If you don't tick it, they stay off.</li>
 <li>We don't send these when you are not signed in. Retention is in section 3.</li>
 </ul>
 <h3>2-8. Team report and block data (stored on our server only if you sign in)</h3>
 <ul>
-<li>A report holds the ID of the person who reported. It holds the reported account ID (and the card ID too, when a card is reported) and the team ID. It holds one of five reasons and the time sent. When a report comes in, we send its reason to the operator by Expo push.</li>
+<li>A report holds the ID of the person who reported. It holds the reported account ID (and the card ID when a card is reported, or the memo ID when a team memo is reported) and the team ID. It holds one of six reasons and the time sent. When a report comes in, we send its reason to the operator by Expo push.</li>
 <li>A block holds the IDs of the person who blocked and the person who was blocked, and the time. A block applies to the whole account. We don't notify the other person.</li>
 <li>Operators review reports in the server admin screen. Based on a report, we may delete a card or restrict use (Terms, section 7).</li>
 <li>Deleting your account also deletes your report and block records. Unblocking deletes the block record at once. Report records are kept for one year and then deleted automatically.</li>
+</ul>
+<h3>2-9. Photo heart records (stored on our server only if you sign in)</h3>
+<ul>
+<li>A heart record holds the account ID of the person who hearted. It also holds the card ID, the team ID, and the time.</li>
+<li>Hearts are visible to the members of the same team. Members can see the name of the person who hearted and the time. People outside the team cannot see them.</li>
+<li>The card owner gets a notification "{Name} liked your card". The notification record holds the account IDs, card ID, team ID, and times. The phone notification text holds only the name and the team name. It does not include the card title or any email address.</li>
+<li>When sharing to the team stops, when the person who hearted leaves or is removed from the team, or when a card or account is deleted, heart records are deleted or hidden. A card you delete in the app is hidden at once. Hearts from a blocked person are not shown.</li>
+<li>A heart notification is sent once per person, card, and team. A record of this (the person, card, team, and time) is kept until the card, the team, or the account is deleted.</li>
+</ul>
+<h3>2-10. Team memo records (stored on our server only if you sign in)</h3>
+<ul>
+<li>A team memo holds the account ID of the person who wrote it, the card ID, the team ID, the text (up to 200 characters), and the time.</li>
+<li>Team memos are visible to all members of that team. Members of other teams and people outside the team cannot see them.</li>
+<li>The card owner and the team members who left a memo on the same card get a notification "{Name} left a memo". The notification record holds the account IDs, card ID, team ID, memo ID, and time. The phone notification text holds only the name and the team name. It does not include the memo text, the card title, or any email address.</li>
+<li>The person who wrote a memo, or the card owner, can delete it. A memo is also deleted when its writer leaves or is removed from the team, when the card is taken off the team, when a card is deleted in the app, or when the writer's account or the team is deleted.</li>
+<li>Memos from a blocked person are not shown, and you do not get their memo notifications.</li>
 </ul>
 <h2>3. How long we keep data</h2>
 <div class="table-wrap"><table><thead><tr><th>Situation</th><th>When it is deleted</th></tr></thead><tbody>
@@ -137,6 +153,8 @@
 <tr><td>Team notification records</td><td>Notifications older than 30 days, or beyond the latest 100, are hidden and are deleted the next time the list is read. Turning off notifications does not delete records. When you delete your account, both the notifications you received and the ones you sent are deleted too. Notifications already delivered cannot be deleted.</td></tr>
 <tr><td>Report records</td><td>Deleted when your account is deleted. Kept for one year, then deleted automatically</td></tr>
 <tr><td>Block records</td><td>Deleted right away when you unblock. Deleted when your account is deleted</td></tr>
+<tr><td>Heart records</td><td>Deleted right away when sharing to the team stops, when the person who hearted leaves or is removed from the team, or when a card or account is deleted. A card you delete in the app is hidden at once and its records are removed when it is permanently deleted, 30 days later. A record that a heart notification was sent is kept until the card, the team, or the account is deleted</td></tr>
+<tr><td>Team memo records</td><td>Deleted right away when the writer or the card owner deletes the memo, when the writer leaves or is removed from the team, when the card is taken off the team, when a card is deleted in the app, or when the card owner's or the writer's account or the team is deleted</td></tr>
 <tr><td>Team information (team name, member list, invite links, team folders)</td><td>Deleted when the team is deleted. When a member leaves, or an admin removes them, their member row and their card sharing are deleted. When an admin removes a member, invite links made before that member joined are also deleted. When you delete your account, your member row is deleted; if you were the admin, the role passes to another member. If no member is left, the team is deleted</td></tr>
 <tr><td>Invite links</td><td>Can't be used 7 days after they are made. Deleted when an admin makes a new link, when the team is deleted, or when a member is removed (links made before that member joined). Expired rows may stay until then</td></tr>
 <tr><td>Team folders</td><td>Deleting a folder also deletes the card assignments in it. The cards stay in the team. Deleted when the team is deleted. If the person who made a folder deletes their account, only the record of the creator is cleared</td></tr>
@@ -157,12 +175,12 @@
 <p>We don't share your personal information with other companies or people.</p>
 <p>Sending a card image to an app you pick from the share sheet is your own choice.</p>
 <ul>
-<li>Team sharing: team members see your shared cards. They see the title, thumbnail, colors, color family, tags, and notes. Source links are also delivered to them. When you share with a team, the card title is shown to team members. This is your choice of sharing scope. Team notifications (2-7) go to members' devices. Phone pushes are sent through the push service in section 5.</li>
+<li>Team sharing: team members see your shared cards. They see the title, thumbnail, colors, color family, tags, and notes. Source links are also delivered to them. Hearts (the name and time of the person who hearted) and team memos (the text and the writer's name) on your cards are also shown to team members. When you share with a team, the card title is shown to team members. This is your choice of sharing scope. Team notifications (2-7) go to members' devices. Phone pushes are sent through the push service in section 5.</li>
 </ul>
 <h2>5. Service providers and international transfers</h2>
 <p>We use the following services to run the app.</p>
 <div class="table-wrap"><table><thead><tr><th>Provider</th><th>What they do</th><th>Data</th><th>Location</th><th>Retention</th></tr></thead><tbody>
-<tr><td>Supabase, Inc.</td><td>Sign-in, database, thumbnail storage, scheduled deletion</td><td>Items in 2-1, 2-2, 2-6, 2-7 and 2-8, profile photo, original photos (if already uploaded)</td><td>Seoul, Republic of Korea</td><td>Until account deletion or permanent card deletion</td></tr>
+<tr><td>Supabase, Inc.</td><td>Sign-in, database, thumbnail storage, scheduled deletion</td><td>Items in 2-1, 2-2, and 2-6 to 2-10, profile photo, original photos (if already uploaded)</td><td>Seoul, Republic of Korea</td><td>Until account deletion or permanent card deletion</td></tr>
 <tr><td>Google LLC</td><td>Google Sign-In</td><td>Sign-in request and account details</td><td>May be processed on servers outside your country of residence</td><td>Under Google's policies</td></tr>
 <tr><td>Apple Inc.</td><td>Apple Sign-In (iPhone), revoking the Apple connection when you delete your account</td><td>Sign-in request and account details, revocation request</td><td>Generally stored on Apple Inc.'s servers in the United States</td><td>Under Apple's policies</td></tr>
 <tr><td>Google LLC (Google Forms)</td><td>Receiving contact messages</td><td>Items in 2-5</td><td>May be processed on servers outside your country of residence</td><td>1 year after our reply</td></tr>
@@ -187,7 +205,7 @@
 <tr><td>Photos</td><td>Picking a photo to find colors in, or a profile photo</td><td>Optional. Other features still work if you decline</td></tr>
 <tr><td>Camera</td><td>Taking a photo (to find colors or for a profile photo)</td><td>Optional</td></tr>
 <tr><td>Save to photos</td><td>Saving photos you take to your photo library</td><td>Optional. Turn off with the "Save photos" switch on the Account &gt; Photos screen</td></tr>
-<tr><td>Notifications</td><td>When a member shares a card with a team and you get a notification</td><td>Optional. If you decline, phone notifications don't arrive, but the in-app list still fills up. The notification screen shows a notice</td></tr>
+<tr><td>Notifications</td><td>When a member shares a card with a team, or hearts or leaves a memo, and you get a notification</td><td>Optional. If you decline, phone notifications don't arrive, but the in-app list still fills up. The notification screen shows a notice</td></tr>
 </tbody></table>
 <ul>
 <li>The app doesn't use location or microphone access.</li>
@@ -247,7 +265,7 @@
 <li>Changes that significantly affect your rights will be announced 30 days in advance.</li>
 </ul>
 <h2>13. Effective date</h2>
-<p>This policy takes effect on 2026-12-19.</p>
+<p>This policy takes effect on 2026-12-20.</p>
   
   </main>
 </body>
